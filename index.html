@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitoring Pipa Gas - Simulasi</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-gauges@2.1.7/gauge.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <style>
+    body {
+      background: linear-gradient(135deg, #8B0000, #DC143C, #FF4500, #B22222);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 20px;
+      margin: 0;
+      color: #fff;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 5px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    }
+    .authors {
+      text-align: center;
+      margin-bottom: 10px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+    .description {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto 30px;
+      background: rgba(255,255,255,0.1);
+      padding: 15px;
+      border-radius: 10px;
+      backdrop-filter: blur(5px);
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    .box {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 15px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+    .box:hover {
+      transform: translateY(-5px);
+    }
+    .gauge-container {
+      margin-bottom: 10px;
+    }
+    .chart-container {
+      position: relative;
+      height: 200px;
+      width: 350px;
+    }
+    .chart-info {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #333;
+      max-width: 350px;
+      text-align: left;
+    }
+    .info-panel {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    .info-panel h3 {
+      color: #8B0000;
+      margin-top: 0;
+    }
+    .info-panel p {
+      color: #333;
+      line-height: 1.5;
+    }
+    h3 {
+      color: #333;
+    }
+    .parameter-title {
+      color: #333;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Monitoring Pipa Gas - Simulasi Real-time</h2>
+<div class="authors">
+  Muhammad Sulthon Al Ashari 017<br>
+  Rayhan Niko Alamsyah 027<br>
+  Febrian Yusuf Adiwardhana 080
+</div>
+
+<div class="description">
+  <p>Sistem ini mensimulasikan kondisi pipa gas secara real-time dengan tiga parameter utama: suhu, laju alir, dan tekanan gas. Data diperbarui setiap 3 detik.</p>
+</div>
+
+<div class="row">
+
+  <!-- SUHU (Thermometer style) -->
+  <div class="box">
+    <div class="gauge-container">
+      <canvas id="gaugeSuhu" width="160" height="400"
+        data-type="linear-gauge"
+        data-min-value="0"
+        data-max-value="200"
+        data-major-ticks="0,50,100,150,200"
+        data-units="°C"
+        data-title="Suhu Pipa"
+        data-bar-width="15"
+        data-color-bar-progress="#FF4500"
+        data-glow="true">
+      </canvas>
+    </div>
+    <div class="chart-info">
+      <div class="parameter-title">Suhu di Dalam Pipa Gas</div>
+      Menunjukkan suhu gas di dalam pipa. Rentang aman 20-120°C. Suhu tinggi (>150°C) dapat menyebabkan kerusakan pipa.
+    </div>
+  </div>
+
+  <!-- LAJU GAS -->
+  <div class="box">
+    <div class="gauge-container">
+      <canvas id="gaugeLaju" width="250" height="250"
+        data-type="radial-gauge"
+        data-min-value="0"
+        data-max-value="100"
+        data-major-ticks="0,25,50,75,100"
+        data-title="Laju Alir"
+        data-units="m³/h"
+        data-color-bar-progress="#DC143C"
+        data-animation="true"
+        data-glow="true">
+      </canvas>
+    </div>
+    <div class="chart-info">
+      <div class="parameter-title">Laju Alir Gas</div>
+      Menunjukkan volume gas yang mengalir per jam. Nilai normal 20-80 m³/h. Fluktuasi menandakan perubahan permintaan.
+    </div>
+  </div>
+
+  <!-- TEKANAN GAS -->
+  <div class="box">
+    <div class="gauge-container">
+      <canvas id="gaugeTekanan" width="250" height="250"
+        data-type="radial-gauge"
+        data-min-value="0"
+        data-max-value="50"
+        data-major-ticks="0,10,20,30,40,50"
+        data-title="Tekanan"
+        data-units="bar"
+        data-color-bar-progress="#B22222"
+        data-animation="true"
+        data-glow="true">
+      </canvas>
+    </div>
+    <div class="chart-info">
+      <div class="parameter-title">Tekanan Gas</div>
+      Menunjukkan tekanan dalam pipa. Rentang aman 5-30 bar. Tekanan tinggi (>40 bar) berisiko ledakan.
+    </div>
+  </div>
+
+</div>
+
+<!-- GRAFIK -->
+<div class="row">
+  <div class="box">
+    <div class="chart-container">
+      <canvas id="chartSuhu"></canvas>
+    </div>
+    <h3>Grafik Suhu Pipa</h3>
+    <div class="chart-info">
+      Menampilkan variasi suhu gas dalam pipa dari waktu ke waktu.
+    </div>
+  </div>
+  <div class="box">
+    <div class="chart-container">
+      <canvas id="chartLaju"></canvas>
+    </div>
+    <h3>Grafik Laju Alir</h3>
+    <div class="chart-info">
+      Menampilkan fluktuasi laju alir gas mengikuti pola konsumsi.
+    </div>
+  </div>
+  <div class="box">
+    <div class="chart-container">
+      <canvas id="chartTekanan"></canvas>
+    </div>
+    <h3>Grafik Tekanan Gas</h3>
+    <div class="chart-info">
+      Menampilkan perubahan tekanan dalam sistem pipa gas secara real-time.
+    </div>
+  </div>
+</div>
+
+<div class="info-panel">
+  <h3>Hubungan Antar Parameter Pipa Gas</h3>
+  <p><strong>Suhu vs Tekanan:</strong> Suhu tinggi meningkatkan tekanan gas (Hukum Gay-Lussac). Monitoring suhu krusial untuk keamanan.</p>
+  <p><strong>Laju Alir vs Tekanan:</strong> Laju alir tinggi menurunkan tekanan (Hukum Bernoulli). Tekanan drop berlebihan menandakan kebocoran.</p>
+  <p><strong>Suhu vs Laju Alir:</strong> Suhu mempengaruhi densitas gas dan viskositas, sehingga mempengaruhi laju alir dalam pipa.</p>
+  <p><strong>Pentingnya Monitoring:</strong> Deteksi dini kebocoran, overpressure, overheating untuk mencegah kecelakaan pipa gas.</p>
+</div>
+
+<script>
+window.onload = function () {
+
+  // GAUGES
+  let gSuhu     = document.gauges.get('gaugeSuhu');
+  let gLaju     = document.gauges.get('gaugeLaju');
+  let gTekanan  = document.gauges.get('gaugeTekanan');
+
+  // CHART CREATOR
+  function createChart(id, min, max, color, label) {
+    return new Chart(document.getElementById(id).getContext("2d"), {
+      type: 'line',
+      data: {
+        labels: Array(20).fill(""),
+        datasets: [{
+          label: label,
+          data: Array(20).fill(min),
+          borderWidth: 2,
+          tension: 0.3,
+          borderColor: color,
+          backgroundColor: color + "20",
+          pointBackgroundColor: color,
+          fill: true
+        }]
+      },
+      options: { 
+        animation: false, 
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            display: false
+          }
+        },
+        scales: { 
+          y: { 
+            min, 
+            max,
+            grid: { color: 'rgba(0,0,0,0.1)' },
+            ticks: { color: '#333' }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { color: '#333' }
+          }
+        } 
+      }
+    });
+  }
+  
+  let chartSuhu    = createChart("chartSuhu", 0, 200, "#FF4500", "Suhu");
+  let chartLaju    = createChart("chartLaju", 0, 100, "#DC143C", "Laju Alir");
+  let chartTekanan = createChart("chartTekanan", 0, 50, "#B22222", "Tekanan");
+
+  // UPDATE LOOP (3 detik)
+  setInterval(() => {
+
+    // SIMULASI SUHU (20-180°C)
+    let suhu = 40 + Math.sin(Date.now() * 0.0008) * 60 + Math.random() * 80;
+
+    // LAJU ALIR: 10-95 m³/h (berkorelasi terbalik dengan suhu)
+    let laju = 70 - (suhu * 0.3) + Math.random() * 20;
+    if (laju < 10) laju = 10;
+    if (laju > 95) laju = 95;
+
+    // TEKANAN: 5-45 bar (berkorelasi dengan suhu)
+    let tekanan = 8 + (suhu * 0.2) + Math.random() * 5;
+    if (tekanan > 45) tekanan = 45;
+
+    // Update Gauges
+    gSuhu.value     = suhu;
+    gLaju.value     = laju;
+    gTekanan.value  = tekanan;
+
+    // Update Grafik
+    function push(chart, val) {
+      chart.data.datasets[0].data.shift();
+      chart.data.datasets[0].data.push(val);
+      chart.update();
+    }
+
+    push(chartSuhu, suhu.toFixed(1));
+    push(chartLaju, laju.toFixed(1));
+    push(chartTekanan, tekanan.toFixed(1));
+
+  }, 3000);
+
+};
+</script>
+
+</body>
+</html>
